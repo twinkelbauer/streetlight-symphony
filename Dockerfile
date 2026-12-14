@@ -4,7 +4,7 @@
 # the same image. Chainguard's free tier only has latest/latest-dev tags, so the tag is a label and the digest pins.
 # Refresh: Dependabot (docker ecosystem) or `node scripts/image-pins.mjs update`; CI scans the result (security.yml).
 # node 26.13.1, image built 2026-11-29
-FROM cgr.dev/chainguard/node:latest-dev@sha256:7e35db86e6751b946c7a158d33a2e575cbdda9b7248d3579a30a5198684e2be9 AS build
+FROM cgr.dev/chainguard/node:latest-dev@sha256:aba59c6734160d53647232110f4805549f3163434e21fa5b6ecda9a022f4f987 AS build
 WORKDIR /app
 ENV SKIP_ENSURE_DEPS=1
 COPY --chown=node:node package.json package-lock.json ./
@@ -17,7 +17,7 @@ RUN npm run build
 
 # Shell-less nginx, runs as non-root (uid 65532). Listens on 5173 like the dev container, so the deployment proxy needs no change.
 # image built 2026-11-28
-FROM cgr.dev/chainguard/nginx:latest@sha256:5a05746d8547d16191123477acd43757f85c7b31b8bdd081a333502f2f87c839
+FROM cgr.dev/chainguard/nginx:latest@sha256:462eb4d9a3fd4953fefb31059a3d843b1f86f303130e6f31d32752e79bd635cd
 COPY deploy/nginx.conf /etc/nginx/conf.d/nginx.default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 5173
