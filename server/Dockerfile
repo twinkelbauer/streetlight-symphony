@@ -1,7 +1,7 @@
 # Go backend (docs/api/openapi.yaml). Static binary on a hardened Chainguard image, runs as non-root.
 # Base images pinned by digest (refresh: Dependabot or `node scripts/image-pins.mjs update`, see ../CLAUDE.md).
 # go 1.27.4, image built 2026-11-29
-FROM cgr.dev/chainguard/go:latest@sha256:9627260e1270e26bb6b786a4a203dee47fd58092ea11f84ff7d92ebf6d8ba3cd AS build
+FROM cgr.dev/chainguard/go:latest@sha256:21927274d7fdf2427b3299d791f78fa3732dcbc622c8cd1acea9b06b9dc3fe17 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
